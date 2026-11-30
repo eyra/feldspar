@@ -29,9 +29,9 @@
     },
     "dependencies": {
         "@novasoftwarefoundation/feldspar-bridge": "workspace:*",
-        "@novasoftwarefoundation/prism": "0.5.0",
-        "@novasoftwarefoundation/prism-react": "0.5.0",
-        "@types/lodash": "4.17.27",
+        "@novasoftwarefoundation/prism": "0.8.0",
+        "@novasoftwarefoundation/prism-react": "0.8.0",
+        "@types/lodash": "4.17.28",
         "lodash": "4.18.1"
     },
     "exports": {
@@ -52,7 +52,7 @@
         "@rollup/plugin-url": "8.0.2",
         "@types/jest": "30.0.0",
         "@types/jsdom": "30.0.0",
-        "@types/react": "19.3.0",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "autoprefixer": "^10.6.1",
         "fdir": "6.5.0",
@@ -61,7 +61,7 @@
         "postcss": "^8.5.26",
         "postcss-cli": "^12.0.0",
         "postcss-import": "^17.0.0",
-        "rollup": "4.68.8",
+        "rollup": "4.68.9",
         "rollup-plugin-copy": "3.5.0",
         "rollup-plugin-dts": "6.5.1",
         "rollup-plugin-peer-deps-external": "2.2.4",
