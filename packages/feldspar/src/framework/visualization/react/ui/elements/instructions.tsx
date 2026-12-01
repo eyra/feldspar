@@ -34,7 +34,7 @@ export const Instructions = (props: Props): JSX.Element => {
   function renderContent(): JSX.Element {
     return (
       <>
-        <div className="flex flex-col gap-4 text-bodymedium font-body text-grey2">
+        <div className="flex flex-col gap-4 text-bodymedium font-body text-on-surface-variant">
           {renderBullets(bullets[platform][locale])}
           {links[platform][locale]}
         </div>
@@ -43,7 +43,7 @@ export const Instructions = (props: Props): JSX.Element => {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-8 border-2 border-grey4 rounded">
+    <div className="flex flex-col gap-6 p-8 border-2 border-surface-container-high rounded">
       <div className="flex flex-row gap-8 items-center">
         <div className="grow">
           <Title3 text={title} margin="" />

@@ -19,7 +19,7 @@ export const PageIcon = ({ index, selected, onClick }: Props): JSX.Element => {
 
   return (
     <Button type="button" variant="soft" tone={selected ? 'accent' : 'neutral'}
-      className={`${width()} h-8 shrink-0 ${selected ? 'bg-primary text-white' : 'bg-grey5 text-grey2'}`} aria-current={selected ? 'page' : undefined} onClick={onClick}>
+      className={`${width()} h-8 shrink-0 ${selected ? 'bg-primary text-on-accent' : 'bg-surface-container text-on-surface-variant'}`} aria-current={selected ? 'page' : undefined} onClick={onClick}>
       {index}
     </Button>
   )

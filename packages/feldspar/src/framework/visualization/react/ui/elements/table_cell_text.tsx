@@ -46,7 +46,7 @@ export const TableCellText = ({ text, field, locale }: Props): JSX.Element => {
   }, [text])
 
   return (
-    <div className='min-w-0 font-tablerow text-tablerow text-grey1'>
+    <div className='min-w-0 font-tablerow text-tablerow text-on-surface'>
       <div ref={previewRef} className='table-text-preview'>{text}</div>
       {clipped && (
         <Button
@@ -101,14 +101,14 @@ const FullTextDialog = ({ text, field, locale, onClose }: Props & { onClose: () 
 
   // A portal keeps the dialog visible if the responsive table switches while open.
   return createPortal(
-    <dialog ref={dialogRef} className='table-text-dialog text-grey1 bg-white border border-grey4 shadow-dialog' aria-labelledby={titleId} onClose={onClose}>
-      <header className='table-text-dialog-header border-b border-grey4'>
+    <dialog ref={dialogRef} className='table-text-dialog text-on-surface bg-surface-bright border border-surface-container-high shadow-dialog' aria-labelledby={titleId} onClose={onClose}>
+      <header className='table-text-dialog-header border-b border-surface-container-high'>
         <h2 id={titleId} className='min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 [overflow-wrap:anywhere]'>
           <span className='min-w-0 font-title6 text-title6'>{hasField ? field : fullTextLabel}</span>
           {hasField && (
             <>
               {' '}
-              <span className='font-caption text-caption text-grey2'>{fullTextLabel}</span>
+              <span className='font-caption text-caption text-on-surface-variant'>{fullTextLabel}</span>
             </>
           )}
         </h2>

@@ -65,12 +65,12 @@ export const RadioInput = (props: Props): JSX.Element => {
 
   return (
     <>
-      <div className="text-title5 font-title5 sm:text-title4 sm:font-title4 lg:text-title3 lg:font-title3 text-grey1">
+      <div className="text-title5 font-title5 sm:text-title4 sm:font-title4 lg:text-title3 lg:font-title3 text-on-surface">
         {title}
       </div>
       <div className="mt-8" />
       <div id="select-panel">
-        <div className="flex-wrap text-bodylarge font-bodylarge text-grey1 text-left">
+        <div className="flex-wrap text-bodylarge font-bodylarge text-on-surface text-left">
           {description}
         </div>
         <div className="mt-4" />

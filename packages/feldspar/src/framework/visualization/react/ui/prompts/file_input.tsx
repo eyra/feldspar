@@ -42,14 +42,14 @@ export const FileInput = (props: Props): JSX.Element => {
   return (
     <>
       <div id='select-panel'>
-        <div className='flex-wrap text-bodylarge font-bodylarge text-grey1 text-left'>
+        <div className='flex-wrap text-bodylarge font-bodylarge text-on-surface text-left'>
           {description}
         </div>
         <div className='mt-8' />
-        <div className='p-6 border-grey4 border-2 rounded'>
+        <div className='p-6 border-surface-container-high border-2 rounded'>
           <input ref={input} id='input' type='file' className='hidden' accept={extensions} onChange={handleSelect} />
           <div className='flex flex-col sm:flex-row gap-2 sm:gap-4 sm:items-center'>
-            <BodyLarge text={selectedFile?.name ?? placeholder} margin='' color={selectedFile === undefined ? 'text-grey2' : 'textgrey1'} />
+            <BodyLarge text={selectedFile?.name ?? placeholder} margin='' color={selectedFile === undefined ? 'text-on-surface-variant' : 'text-on-surface'} />
             <div className='grow' />
             <div className='flex-wrap'>
               <div className='flex flex-row'>

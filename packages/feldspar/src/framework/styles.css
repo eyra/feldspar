@@ -4,6 +4,14 @@
 
 @config "../../tailwind.config.js";
 
+/* Feldspar runs in its own document, so the page takes Prism's surface in light and dark. */
+@layer base {
+  body {
+    background-color: rgb(var(--prism-surface));
+    color: rgb(var(--prism-on-surface));
+  }
+}
+
 .table-text-preview {
   display: -webkit-box;
   -webkit-box-orient: vertical;

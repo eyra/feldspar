@@ -43,7 +43,7 @@ export const TablePage = ({ head, rows, id, edit, selected, locale, onChange }: 
     const width = widths?.[index]
     return (
       <th key={`${index}`} className='h-12 px-4 text-left' style={width === undefined ? undefined : { width }}>
-        <div className='font-tablehead text-tablerow text-grey1 [overflow-wrap:anywhere]'>{props.text}</div>
+        <div className='font-tablehead text-tablerow text-on-surface [overflow-wrap:anywhere]'>{props.text}</div>
       </th>
     )
   }
@@ -54,7 +54,7 @@ export const TablePage = ({ head, rows, id, edit, selected, locale, onChange }: 
 
   function renderRow (row: PropsUITableRow, rowIndex: number): JSX.Element {
     return (
-      <tr key={`${rowIndex}`} className='hover:bg-grey6'>
+      <tr key={`${rowIndex}`} className='hover:bg-surface-container-low'>
         {edit ? renderRowCheck(row.id) : ''}
         {row.cells.map((cell, cellIndex) => renderRowCell(cell, cellIndex))}
       </tr>
@@ -138,11 +138,11 @@ export const TablePage = ({ head, rows, id, edit, selected, locale, onChange }: 
   }
 
   return (
-    <table data-testid={`table-${id}`} className='w-full text-grey1 table-fixed divide-y divide-grey4'>
+    <table data-testid={`table-${id}`} className='w-full text-on-surface table-fixed divide-y divide-surface-container-high'>
       <thead>
         {renderHeadRow(head)}
       </thead>
-      <tbody className='divide-y divide-grey4'>
+      <tbody className='divide-y divide-surface-container-high'>
         {renderRows()}
       </tbody>
     </table>

@@ -248,7 +248,7 @@ export const Table = ({ id, head, body, readOnly = false, locale, onChange }: Pr
                 <div className='grow' />
 
                 {/* Desktop pages */}
-                <Caption text={copy.desktopPages} color='text-grey2' margin='' />
+                <Caption text={copy.desktopPages} color='text-on-surface-variant' margin='' />
               </>
             )}
 
@@ -286,18 +286,18 @@ export const Table = ({ id, head, body, readOnly = false, locale, onChange }: Pr
         )}
 
         {/* No data */}
-        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-grey6 ${display('noData')}`}>
-          <Title3 text={copy.noData} color='text-grey3' margin='' />
+        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-surface-container-low ${display('noData')}`}>
+          <Title3 text={copy.noData} color='text-outline' margin='' />
         </div>
 
         {/* No data left */}
-        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-grey6 ${display('noDataLeft')}`}>
-          <Title3 text={copy.noDataLeft} color='text-grey3' margin='' />
+        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-surface-container-low ${display('noDataLeft')}`}>
+          <Title3 text={copy.noDataLeft} color='text-outline' margin='' />
         </div>
 
         {/* No search results */}
-        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-grey6 ${display('noResults')}`}>
-          <Title3 text={copy.noResults} color='text-grey3' margin='' />
+        <div className={`flex flex-col justify-center items-center w-full h-[200px] sm:h-table bg-surface-container-low ${display('noResults')}`}>
+          <Title3 text={copy.noResults} color='text-outline' margin='' />
         </div>
 
         {/* Desktop footer */}
@@ -342,7 +342,7 @@ export const Table = ({ id, head, body, readOnly = false, locale, onChange }: Pr
                 <Pagination locale={locale} pageCount={state.mobilePageCount} page={state.mobilePage} pageWindowLegSize={2} onChange={handleMobilePageChange} />
               </div>
               {/* Number of pages */}
-              <Caption text={copy.mobilePages} color='text-grey2' margin='' />
+              <Caption text={copy.mobilePages} color='text-on-surface-variant' margin='' />
             </div>
           </div>
         </div>

@@ -10,7 +10,7 @@ const iconLabel: Weak<PropsUIButtonIconLabel> = { ...action, icon: 'undo.svg', t
 const defaultTone: Weak<PropsUIButtonPrimary> = action
 const prismTone: ButtonTone = primary.tone!
 // @ts-expect-error raw Tailwind color classes are not button props
-const legacy: Weak<PropsUIButtonPrimary> = { ...action, color: 'bg-success text-white' }
+const legacy: Weak<PropsUIButtonPrimary> = { ...action, color: 'bg-success text-on-accent' }
 // @ts-expect-error tones come from Prism's contract
 const invalidTone: Weak<PropsUIButtonPrimary> = { ...action, tone: 'green' }
 void [primary, secondary, label, iconLabel, defaultTone, prismTone, legacy, invalidTone]

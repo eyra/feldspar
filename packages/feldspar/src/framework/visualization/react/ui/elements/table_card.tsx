@@ -18,7 +18,7 @@ export const TableCard = ({ row, headCells, locale, onDelete }: Props): JSX.Elem
   const cells = headCells.map((cell, cellIndex) => [cell, row.cells[cellIndex]])
 
   return (
-    <div className='flex flex-row w-full p-4 border border-grey4 bg-white rounded-lg shadow-2xl '>
+    <div className='flex flex-row w-full p-4 border border-surface-container-high bg-surface rounded-lg shadow-2xl '>
       <div className='w-full min-w-0 flex flex-col items-left gap-4'>
         {cells.map(([title, description], index) => <TableCardItem title={title} description={description} locale={locale} key={`${index}`} />)}
       </div>

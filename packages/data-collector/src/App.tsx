@@ -1,5 +1,6 @@
 import { DataSubmissionPageFactory, ScriptHostComponent } from "@eyra/feldspar";
 import { HelloWorldFactory } from "./components/hello_world";
+import { ThemeToggle } from "./components/theme_toggle";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         ]}
         logLevel={import.meta.env.DEV ? "debug" : "info"}
       />
+      {import.meta.env.DEV && <ThemeToggle />}
     </div>
   );
 }

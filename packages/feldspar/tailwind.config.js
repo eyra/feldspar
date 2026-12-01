@@ -5,11 +5,10 @@ module.exports = {
   presets: [require("@novasoftwarefoundation/prism")],
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
 
-  darkMode: "media",
   theme: {
     boxShadow: {
       "2xl": require("@novasoftwarefoundation/prism").theme.extend.boxShadow["prism-card"],
-      dialog: "0 10px 40px 0px rgba(0, 0, 0, 0.40)",
+      dialog: "0 10px 40px 0px rgb(var(--prism-shadow) / 0.40)",
     },
 
     extend: {
