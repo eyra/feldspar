@@ -124,10 +124,11 @@ test('packaged font URLs work without the source checkout or node_modules', asyn
 
 test('button adapters pass semantic Prism tones without color-class overrides', async () => {
   const { SecondaryButton, IconLabelButton, LabelButton } = await import('../src/framework/visualization/react/ui/elements/button')
+  const { DeleteIcon } = await import('../src/framework/visualization/react/ui/elements/icons')
   for (const [node, tone] of [
     [<PrimaryButton label="Donate" tone="success" onClick={() => {}} />, 'success'],
     [<SecondaryButton label="Warn" tone="warning" onClick={() => {}} />, 'warning'],
-    [<IconLabelButton label="Delete" icon="delete.svg" tone="danger" onClick={() => {}} />, 'danger'],
+    [<IconLabelButton label="Delete" icon={<DeleteIcon />} tone="danger" onClick={() => {}} />, 'danger'],
     [<LabelButton label="Undo" tone="accent" onClick={() => {}} />, 'accent'],
   ] as const) {
     await render(node)
@@ -141,7 +142,42 @@ test('button adapters pass semantic Prism tones without color-class overrides', 
 
 test('button guards accept defaults without requiring an optional tone', async () => {
   const { isPropsUIButtonPrimary, isPropsUIButtonSecundary, isPropsUIButtonIconLabel } = await import('../src/framework/types/elements')
+  const { UndoIcon } = await import('../src/framework/visualization/react/ui/elements/icons')
   assert.equal(isPropsUIButtonPrimary({ __type__: 'PropsUIButtonPrimary', label: 'Continue', onClick() {} }), true)
   assert.equal(isPropsUIButtonSecundary({ __type__: 'PropsUIButtonSecundary', label: 'Cancel', tone: 'neutral', onClick() {} }), true)
-  assert.equal(isPropsUIButtonIconLabel({ __type__: 'PropsUIButtonIconLabel', label: 'Undo', icon: 'undo.svg', onClick() {} }), true)
+  assert.equal(isPropsUIButtonIconLabel({ __type__: 'PropsUIButtonIconLabel', label: 'Undo', icon: <UndoIcon />, onClick() {} }), true)
+})
+
+test('button icons paint with a Prism Role color, so they follow dark mode', async () => {
+  const { BackButton, ForwardButton, BackIconButton, ForwardIconButton } = await import('../src/framework/visualization/react/ui/elements/button')
+  const { TableCard } = await import('../src/framework/visualization/react/ui/elements/table_card')
+  const { Table } = await import('../src/framework/visualization/react/ui/elements/table')
+  // Rows without cells: jsdom can't measure text cells, and the icons don't depend on them.
+  const row = { __type__: 'PropsUITableRow' as const, id: '1', cells: [] }
+  for (const [node, roles] of [
+    [<BackButton label="Back" onClick={() => {}} />, ['text-primary']],
+    [<ForwardButton label="Next" onClick={() => {}} />, ['text-primary']],
+    [<BackIconButton onClick={() => {}} />, ['text-primary']],
+    [<ForwardIconButton onClick={() => {}} />, ['text-primary']],
+    [<TableCard row={row} headCells={[]} locale="en" onDelete={() => {}} />, ['text-error']],
+    // Delete selected and Undo
+    [<Table id="t" head={{ __type__: 'PropsUITableHead', cells: [] }} body={{ __type__: 'PropsUITableBody', rows: [row] }}
+      locale="en" onChange={() => {}} />, ['text-error', 'text-primary']],
+  ] as const) {
+    await render(node)
+    const icons = [...host.querySelectorAll('button .prism-button__icon, button.prism-button--icon')]
+    assert.ok(icons.length > 0)
+    for (const icon of icons) {
+      assert.equal(icon.querySelector('img'), null, 'an <img> keeps its light-mode colors')
+      const svg = icon.querySelector('svg')!
+      for (const el of [svg, ...svg.querySelectorAll('*')]) {
+        for (const attr of ['fill', 'stroke']) {
+          const paint = el.getAttribute(attr)
+          assert.ok(paint === null || paint === 'none' || paint === 'currentColor', `${attr}="${paint}" is hard-coded`)
+        }
+      }
+    }
+    const used = icons.map((icon) => icon.querySelector('svg')!.getAttribute('class'))
+    assert.deepEqual([...new Set(used)].sort(), [...roles].sort())
+  }
 })

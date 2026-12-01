@@ -9,8 +9,7 @@ import { IconLabelButton } from './button'
 import { CheckBox } from './check_box'
 import { SearchBar } from './search_bar'
 import { Caption, Label, Title3 } from './text'
-import UndoSvg from '../../../../../assets/images/undo.svg'
-import DeleteSvg from '../../../../../assets/images/delete.svg'
+import { DeleteIcon, UndoIcon } from './icons'
 import { Pagination } from './pagination'
 import { TablePage } from './table_page'
 import { TableCards } from './table_cards'
@@ -310,14 +309,14 @@ export const Table = ({ id, head, body, readOnly = false, locale, onChange }: Pr
 
             {/* Delete selected */}
             <div className={`${display('delete')} mt-1px`}>
-              <IconLabelButton label={copy.delete} tone='danger' icon={DeleteSvg} onClick={handleDeleteSelected} />
+              <IconLabelButton label={copy.delete} tone='danger' icon={<DeleteIcon />} onClick={handleDeleteSelected} />
             </div>
             <div className='grow' />
             {/* Number of deleted rows */}
             <Label text={copy.deleted} />
             {/* Undo button */}
             <div className={`${display('undo')}`}>
-              <IconLabelButton label={copy.undo} tone='accent' icon={UndoSvg} onClick={handleUndo} />
+              <IconLabelButton label={copy.undo} tone='accent' icon={<UndoIcon />} onClick={handleUndo} />
             </div>
           </div>
         </div>
@@ -332,7 +331,7 @@ export const Table = ({ id, head, body, readOnly = false, locale, onChange }: Pr
                 <div className='grow' />
                 {/* Undo button */}
                 <div className={`${display('undo')}`}>
-                  <IconLabelButton label={copy.undo} tone='accent' icon={UndoSvg} onClick={handleUndo} />
+                  <IconLabelButton label={copy.undo} tone='accent' icon={<UndoIcon />} onClick={handleUndo} />
                 </div>
               </div>}
 

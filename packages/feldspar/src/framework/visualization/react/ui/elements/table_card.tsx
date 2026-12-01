@@ -2,9 +2,9 @@ import React, { JSX } from 'react'
 import { PropsUITableCard } from '../../../../types/elements'
 import { Weak } from '../../../../helpers'
 import { IconButton } from './button'
+import { DeleteIcon } from './icons'
 import TextBundle from '../../../../text_bundle'
 import { Translator } from '../../../../translator'
-import DeleteSvg from '../../../../../assets/images/delete.svg'
 import { TableCardItem } from './table_card_item'
 
 export interface TableCardContext {
@@ -24,7 +24,7 @@ export const TableCard = ({ row, headCells, locale, onDelete }: Props): JSX.Elem
       </div>
       <div className='grow' />
       <div className='shrink-0'>
-        <IconButton ariaLabel={Translator.translate(deleteRow, locale)} icon={DeleteSvg} onClick={() => onDelete(row.id)} />
+        <IconButton ariaLabel={Translator.translate(deleteRow, locale)} icon={<DeleteIcon />} onClick={() => onDelete(row.id)} />
       </div>
     </div>
   )

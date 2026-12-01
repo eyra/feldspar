@@ -1,3 +1,4 @@
+import type { JSX } from 'react'
 import type { ButtonTone } from '@novasoftwarefoundation/prism-react'
 import { isInstanceOf, isLike } from '../helpers'
 import { } from './commands'
@@ -254,7 +255,7 @@ export function isPropsUIButtonIconForward (arg: any): arg is PropsUIButtonIconF
 
 export interface PropsUIButtonIcon {
   __type__: 'PropsUIButtonIcon'
-  icon: string
+  icon: JSX.Element
   onClick: () => void
 }
 export function isPropsUIButtonIcon (arg: any): arg is PropsUIButtonIcon {
@@ -263,7 +264,7 @@ export function isPropsUIButtonIcon (arg: any): arg is PropsUIButtonIcon {
 
 export interface PropsUIButtonIconLabel {
   __type__: 'PropsUIButtonIconLabel'
-  icon: string
+  icon: JSX.Element
   label: string
   tone?: ButtonTone
   alignment?: string
