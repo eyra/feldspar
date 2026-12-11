@@ -1,12 +1,12 @@
 import { Command, Response, isCommandSystem, isCommandSystemExit, isCommandUI, CommandUI, CommandSystem } from './types/commands'
-import { CommandHandler, Bridge } from './types/modules'
+import { CommandHandler, HostBridge } from './types/modules'
 import ReactEngine from './visualization/react/engine'
 
 export default class CommandRouter implements CommandHandler {
-  bridge: Bridge
+  bridge: HostBridge
   visualizationEngine: ReactEngine
 
-  constructor (bridge: Bridge, visualizationEngine: ReactEngine) {
+  constructor (bridge: HostBridge, visualizationEngine: ReactEngine) {
     this.bridge = bridge
     this.visualizationEngine = visualizationEngine
   }
@@ -24,7 +24,9 @@ export default class CommandRouter implements CommandHandler {
   }
 
   onCommandSystem (command: CommandSystem, resolve: (response: Response) => void): void {
-    this.bridge.send(command)
+    // The host's answer to a donation is not used yet; a rejected send (a donation for the
+    // same key is still waiting) must not go unhandled.
+    this.bridge.send(command).catch((error) => console.error('[CommandRouter] send failed:', error))
 
     if (isCommandSystemExit(command)) {
       console.log('[CommandRouter] Application exit')
