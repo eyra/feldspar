@@ -29,8 +29,8 @@
     },
     "dependencies": {
         "@novasoftwarefoundation/feldspar-bridge": "workspace:*",
-        "@novasoftwarefoundation/prism": "0.8.0",
-        "@novasoftwarefoundation/prism-react": "0.8.0",
+        "@novasoftwarefoundation/prism": "0.9.0",
+        "@novasoftwarefoundation/prism-react": "0.9.0",
         "@types/lodash": "4.17.28",
         "lodash": "4.18.1"
     },
@@ -44,11 +44,11 @@
         }
     },
     "devDependencies": {
-        "@rollup/plugin-commonjs": "29.1.0",
+        "@rollup/plugin-commonjs": "29.1.1",
         "@rollup/plugin-json": "6.2.0",
-        "@rollup/plugin-node-resolve": "16.0.3",
+        "@rollup/plugin-node-resolve": "16.1.0",
         "@rollup/plugin-terser": "1.1.0",
-        "@rollup/plugin-typescript": "12.3.1",
+        "@rollup/plugin-typescript": "12.4.0",
         "@rollup/plugin-url": "8.1.0",
         "@types/jest": "30.0.0",
         "@types/jsdom": "30.0.0",
@@ -57,18 +57,18 @@
         "autoprefixer": "^10.6.1",
         "fdir": "6.5.0",
         "jest": "30.5.2",
-        "jsdom": "31.0.1",
+        "jsdom": "31.2.0",
         "postcss": "^8.5.26",
         "postcss-cli": "^12.0.0",
         "postcss-import": "^17.0.0",
-        "rollup": "4.70.0",
+        "rollup": "4.70.2",
         "rollup-plugin-copy": "3.5.0",
         "rollup-plugin-dts": "6.5.1",
         "rollup-plugin-peer-deps-external": "2.2.4",
         "tailwindcss": "^4.3.3",
         "ts-jest": "29.4.15",
         "tslib": "2.9.1",
-        "tsx": "4.23.15",
+        "tsx": "4.23.16",
         "typescript": "6.0.3"
     }
 }
