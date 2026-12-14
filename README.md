@@ -252,7 +252,6 @@ function App() {
     <div className="App">
       <ScriptHostComponent
         workerUrl="./py_worker.js"
-        standalone={process.env.NODE_ENV !== "production"}
         factories={[
           new DataSubmissionPageFactory({
             promptFactories: [

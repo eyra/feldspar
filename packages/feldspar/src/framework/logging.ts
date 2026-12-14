@@ -1,4 +1,4 @@
-import type { LogEntry, LogLevel } from './bridge'
+import type { HostBridge, LogEntry, LogLevel } from './bridge'
 
 export type { LogEntry, LogLevel }
 
@@ -9,6 +9,20 @@ type FlushCallback = (entries: LogEntry[]) => void
 // Browsers report this when a ResizeObserver callback changes layout; it is harmless and
 // is not forwarded (Chromium and Firefox use this text).
 const RESIZE_OBSERVER_LOOP = 'ResizeObserver loop completed with undelivered notifications.'
+
+// HostBridge has no sendLogs: each entry goes out as a CommandSystemLog.
+export function sendLogs(bridge: HostBridge, entries: LogEntry[]): void {
+  entries.forEach((entry) => {
+    bridge
+      .send({
+        __type__: 'CommandSystemLog',
+        level: entry.level,
+        message: entry.message,
+        json_string: JSON.stringify({ level: entry.level, message: entry.message }),
+      })
+      .catch((error) => console.error('[sendLogs] sending log failed:', error))
+  })
+}
 
 export interface Logger {
   log(level: LogLevel, message: string, context?: Record<string, unknown>): void
