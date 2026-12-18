@@ -57,6 +57,18 @@ This will:
 docker-compose down
 ```
 
+### Node.js version
+
+The `Dockerfile` pins the same Node.js version as `.tool-versions` (currently 26.15.1, which fixes the Node 26 `JSON.parse` vulnerability CVE-2026-143945). An image built from an older `Dockerfile` keeps its old Node.js until you rebuild it, so after pulling a Node.js update stop the container and rebuild:
+
+```bash
+docker-compose down
+docker-compose build --pull
+docker-compose up
+```
+
+Check the version inside the container with `docker-compose run --rm feldspar node --version`.
+
 ## Volume Management
 
 The development setup uses Docker volumes to store:
